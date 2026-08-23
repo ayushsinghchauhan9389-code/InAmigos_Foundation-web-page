@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InAmigos Foundation - NGO Awareness</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f5f7fa;
+        padding: 0 20px 20px 20px;
+      }
+
+      header {
+        background: whitesmoke;
+        border-bottom: 1px solid black;
+        padding: 2px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        img {
+          width: 15px;
+          height: 15px;
+        }
+        nav > ul {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          a {
+            text-decoration: none;
+            color: #000;
+          }
+
+          li {
+            font-size: 0.5rem;
+            padding-right: 5px;
+            margin-right: 0.5rem;
+            list-style: none;
+          }
+        }
+        button {
+          font-size: 0.7rem;
+          background-color: #1e88e5;
+          border-radius: 10px;
+          padding: 0.1rem 0.3rem;
+          border: 1px solid black;
+        }
+
+        button:hover{
+            background-color: #67a2e6;
+            color: #fff;
+            border: 1px solid #49494b;
+        }
+      }
+
+      main {
+        position: relative;
+        margin-top: 30px;
+      }
+
+      .hero-section {
+        text-align: center;
+        color: rgb(17, 119, 244);
+
+        p {
+          margin-bottom: 5px;
+          color: #000;
+        }
+
+        .scroll-container {
+          display: flex;
+          gap: 15px;
+          overflow-x: auto;
+          overflow-y: hidden;
+          white-space: nowrap;
+          padding: 15px;
+          background: #fff;
+          border-radius: 8px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+          scroll-behavior: smooth;
+          -webkit-overflow-scrolling: touch;
+
+          scroll-snap-type: x mandatory;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+          display: none;
+        }
+        .scroll-container {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+
+        .scroll-item {
+          flex: 0 0 auto;
+          width: 250px;
+          height: 180px;
+          border-radius: 6px;
+          overflow: hidden;
+
+          scroll-snap-align: start;
+        }
+
+        .scroll-item img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.3s ease;
+        }
+
+        .scroll-item:hover img {
+          transform: scale(1.05);
+        }
+      }
+
+      section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 20px;
+        border-bottom: 0.1px solid rgb(133, 128, 128);
+      }
+
+      h2 {
+        color: #1e88e5;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .card img {
+        height: 10rem;
+        width: 10rem;
+        border-radius: 10px;
+      }
+
+      .card:hover {
+        background-color: rgb(226, 237, 223);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-item {
+        width: 100%;
+        height: 220px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        cursor: pointer;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.15);
+      }
+
+      .impact {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .cta {
+        text-align: center;
+        background: #0e5630;
+        color: white;
+        padding: 50px 20px;
+        border-radius: 10px;
+        margin: 50px 20px;
+      }
+
+      .cta a {
+        display: inline-block;
+        margin-top: 15px;
+        text-decoration: none;
+        background: white;
+        color: #53a357;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+
+      footer {
+        text-align: center;
+        background: #050605;
+        color: rgb(242, 237, 237);
+        padding: 5px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOLh6izpd-y7S2kGxSdcw3tAk2gR7Vtybpecrz4wLL-XXNzGDQn20LARI&s=10"
+        alt="Logo"
+      />
+      <nav>
+        <ul>
+          <a href="index.html"><li>Home</li></a>
+          <a href="#gallery"><li>Gallery</li></a>
+          <a href="#projects"><li>Projects</li></a>
+          <a href="#about"><li>About</li></a>
+          <a href="https://inamigosfoundation.org.in/" target="_blank"
+            ><li>Join Us</li></a
+          >
+        </ul>
+      </nav>
+      <button>Donate</button>
+    </header>
+    <main>
+      <section class="hero-section">
+        <h1>InAmigos Foundation</h1>
+        <br />
+        <p>Uniting Minds for Change</p>
+       
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About Our NGO</h2>
+        <p>
+          InAmigos Foundation is a non-profit organization dedicated to creating
+          a compassionate and inclusive society. The foundation works in areas
+          such as education, food support, women's empowerment, environmental
+          protection, and animal welfare through various social initiatives.
+        </p>
+      </section>
+
+      <section id="projects">
+        <h2>Our Ongoing Projects</h2>
+
+        <div class="projects">
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1644822861306-55353baefb98?q=80&w=578&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Project Prakriti"
+            />
+            <h3>Project Seva</h3>
+            <p>
+              Distribution of food and essential supplies to underprivileged
+              families and communities.
+            </p>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1757877203307-585dabb4e41a?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Project Prakriti"
+            />
+            <h3>Project BachpanShala</h3>
+            <p>
+              Providing educational support, learning opportunities, and school
+              resources for children.
+            </p>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1671551348741-43eb1b4bc1c8?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Project Prakriti"
+            />
+            <h3>Project Jeev</h3>
+            <p>
+              Caring for stray and abandoned animals through food, protection,
+              and welfare activities.
+            </p>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1774504798113-a03e2aa24789?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Project Prakriti"
+            />
+            <h3>Project Udaan</h3>
+            <p>
+              Empowering women through awareness programs, skill development,
+              and self-reliance initiatives.
+            </p>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1448375240586-882707db888b"
+              alt="Project Prakriti"
+            />
+            <h3>Project Prakriti</h3>
+            <p>
+              Promoting environmental sustainability through plantation drives
+              and awareness campaigns.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Our Social Impact</h2>
+
+        <div class="impact">
+          <p>
+            Through its community-driven initiatives, InAmigos Foundation works
+            to reduce hunger, improve education, support women, protect animals,
+            and encourage environmental responsibility. Every project
+            contributes towards building a more sustainable, compassionate, and
+            empowered society.
+          </p>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <h2>Gallery</h2>
+
+        <div class="gallery">
+          <div class="gallery-item">
+            <img
+              src="https://inamigosfoundation.org.in/public/storage/gallery/1738238725.jpg"
+              alt="Group of women"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://inamigosfoundation.org.in/public/storage/gallery/1690908380.jpg"
+              alt="Graduation ceremony"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://inamigosfoundation.org.in/public/storage/gallery/1690908247.jpeg"
+              alt="Misty forest"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <h2>Become a Part of the Change</h2>
+        <p>
+          Join us as a volunteer, supporter, or donor and help create a positive
+          impact.
+        </p>
+
+        <a href="https://inamigosfoundation.org.in/" target="_blank">
+          Join Us
+        </a>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 InAmigos Foundation Awareness Page</p>
+    </footer>
+  </body>
+</html>
